@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Notice — Quantified Toilets</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-dark: #0c3d57;
+      --blue-mid: #185fa5;
+      --blue-light: #e6f1fb;
+      --blue-border: #b5d4f4;
+      --green-dark: #27500a;
+      --green-mid: #2e7d52;
+      --green-light: #eaf3de;
+      --amber-dark: #633806;
+      --amber-mid: #ba7517;
+      --amber-light: #faeeda;
+      --red-dark: #791f1f;
+      --red-mid: #c0392b;
+      --red-light: #fcebeb;
+      --purple-dark: #3c3489;
+      --purple-mid: #7f77dd;
+      --purple-light: #eeedfe;
+      --text-primary: #1a1a1a;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f7f8fa;
+      --border: #e2e8f0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f0f4f8;
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: var(--blue-dark);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-icon {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .topbar-icon svg { width: 20px; height: 20px; }
+    .topbar-title { color: #fff; font-size: 16px; font-weight: 600; }
+    .topbar-sub { color: #93c5d8; font-size: 12px; margin-top: 1px; }
+    .qr-badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-sm);
+      padding: 5px 12px;
+      color: #cce4f0;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border-left: 4px solid var(--blue-mid);
+    }
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ── Opt-out card ── */
+    .opt-card {
+      background: var(--bg-primary);
+      border: 1.5px solid var(--blue-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .opt-icon-wrap {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .opt-icon-wrap svg { width: 24px; height: 24px; }
+    .opt-body { flex: 1; }
+    .opt-body h2 { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+    .opt-body p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px; }
+
+    .opt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red-mid);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .opt-btn:hover { background: #a93226; }
+    .opt-btn:active { transform: scale(0.98); }
+    .opt-btn.opted { background: var(--green-mid); }
+    .opt-btn.opted:hover { background: #246642; }
+    .opt-btn svg { width: 15px; height: 15px; }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .status-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--green-mid);
+      flex-shrink: 0;
+    }
+    .status-dot.off { background: var(--red-mid); }
+    .reset-note { font-size: 11px; color: var(--text-muted); margin-top: 5px; font-style: italic; }
+
+    /* ── Accordion sections ── */
+    .sections-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .section {
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-child { border-bottom: none; }
+
+    .section-hdr {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 22px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .section-hdr:hover { background: var(--bg-secondary); }
+    .section-icon {
+      width: 32px; height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .section-icon svg { width: 17px; height: 17px; }
+    .icon-blue { background: var(--blue-light); }
+    .icon-green { background: var(--green-light); }
+    .icon-amber { background: var(--amber-light); }
+    .icon-purple { background: var(--purple-light); }
+    .icon-red { background: var(--red-light); }
+
+    .section-hdr h3 { flex: 1; font-size: 14px; font-weight: 500; color: var(--text-primary); }
+    .chevron {
+      width: 18px; height: 18px;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+    .section-hdr.open .chevron { transform: rotate(180deg); }
+
+    .section-body {
+      display: none;
+      padding: 0 22px 18px 66px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .section-body.open { display: block; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 6px; }
+    .pill {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .pill-blue { background: var(--blue-light); color: var(--blue-dark); }
+    .pill-amber { background: var(--amber-light); color: var(--amber-dark); }
+    .pill-red { background: var(--red-light); color: var(--red-dark); }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mini-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+    .mini-card .lbl { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .mini-card .val { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+
+    ul.risk-list {
+      margin: 10px 0 6px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* ── Non-sensor note ── */
+    .alt-note {
+      background: var(--green-light);
+      border: 1px solid #c0dd97;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .alt-note svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .alt-note p { font-size: 13px; color: var(--green-dark); line-height: 1.6; }
+
+    /* ── Footer ── */
+    .footer {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer p { font-size: 12px; color: var(--text-muted); }
+    .footer a { color: var(--blue-mid); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 500px) {
+      .topbar { padding: 12px 16px; }
+      .opt-card { flex-direction: column; }
+      .section-body { padding-left: 22px; }
+      .hero { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="8" stroke="white" stroke-width="1.2" opacity="0.6"/>
+          <path d="M6 9 Q10 5 14 9 L14 14 Q10 18 6 14 Z" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1"/>
+          <circle cx="10" cy="10" r="2" fill="white" opacity="0.8"/>
+        </svg>
+      </div>
+      <div>
+        <div class="topbar-title">Quantified Toilets</div>
+        <div class="topbar-sub">Privacy notice &amp; data controls</div>
+      </div>
+    </div>
+    <div class="qr-badge">Opened via QR scan</div>
+  </div>
+
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Your privacy, your choice</h1>
+      <p>This page explains what health data may be collected in this facility, how it is used, and gives you direct control over your participation. All choices reset after each flush — your next visit starts fresh with no memory of your previous selection.</p>
+    </div>
+
+    <!-- Opt-out -->
+    <div class="opt-card">
+      <div class="opt-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9" stroke="#185fa5" stroke-width="1.5"/>
+          <path d="M8 12L11 15L16 9" stroke="#185fa5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="opt-body">
+        <h2>Opt out for this visit</h2>
+        <p>Tapping this button disables sensor data collection for your current session — identical to pressing the physical button in the stall. Your choice is anonymous and does not require an account. Collection automatically resumes after the next flush.</p>
+        <button class="opt-btn" id="optBtn" onclick="toggleOpt()">
+          <svg viewBox="0 0 15 15" fill="none">
+            <circle cx="7.5" cy="7.5" r="6" stroke="white" stroke-width="1.3"/>
+            <path d="M4.5 7.5L6.5 9.5L10.5 5.5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="optLabel">Opt out now</span>
+        </button>
+        <div class="status-row">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText">Data collection currently active in this stall</span>
+        </div>
+        <div class="reset-note" id="resetNote">Collection resets automatically after each flush.</div>
+      </div>
+    </div>
+
+    <!-- Accordion sections -->
+    <div class="sections-card">
+
+      <!-- Section 1 -->
+      <div class="section">
+        <div class="section-hdr" onclick="toggle(this)">
+          <div class="section-icon icon-blue">
+            <svg viewBox="0 0 17 17" fill="none"><path d="M8.5 2v7M8.5 9l3-3M8.5 9l-3-3" stroke="#185fa5" stroke-width="1.4" stroke-linecap="round"/><rect x="3" y="12" width="11" height="3" rx="1.5" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/></svg>
+          </div>
+          <h3>1. What data may be collected</h3>
+          <svg class="chevron" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="section-body">
+          <p>When sensors are active, the system analyzes biological indicators in waste to generate anonymous, population-level health signals. The following categories of indicators may be detected:</p>
+          <div class="pill-row">
+            <span class="pill pill-blue">Pregnancy indicators</span>
+            <span class="pill pill-amber">Drug / substance markers</span>
+            <span class="pill pill-red">Disease markers</span>
+            <span class="pill pill-blue">General health indicators</span>
+          </div>
+          <p>No physical samples are retained. Analysis occurs in real time and only aggregate signals are recorded — never individual-level results linked to a specific person or visit.</p>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="section">
+        <div class="section-hdr" onclick="toggle(this)">
+          <div class="section-icon icon-green">
+            <svg viewBox="0 0 17 17" fill="none"><rect x="3" y="3" width="11" height="11" rx="2" stroke="#2e7d52" stroke-width="1.3"/><path d="M6 8.5L8 10.5L11.5 7" stroke="#2e7d52" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <h3>2. How your data is handled</h3>
+          <svg class="chevron" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="section-body">
+          <p>All outputs are anonymous and aggregated. They cannot be linked back to any individual user, session, or visit.</p>
+          <div class="mini-grid">
+            <div class="mini-card"><div class="lbl">Linkable to you?</div><div class="val">Never</div></div>
+            <div class="mini-card"><div class="lbl">Data recipients</div><div class="val">Health agencies, facility mgmt</div></div>
+            <div class="mini-card"><div class="lbl">Sold to advertisers?</div><div class="val">No</div></div>
+            <div class="mini-card"><div class="lbl">PII collected?</div><div class="val">None</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="section">
+        <div class="section-hdr" onclick="toggle(this)">
+          <div class="section-icon icon-amber">
+            <svg viewBox="0 0 17 17" fill="none"><rect x="5" y="2" width="7" height="13" rx="1.5" stroke="#ba7517" stroke-width="1.3"/><path d="M7.5 5H9.5M7.5 8H9.5M7.5 11H9.5" stroke="#ba7517" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>3. Data storage</h3>
+          <svg class="chevron" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="section-body">
+          <p>Aggregate health signals are retained for a maximum of <strong>30 days</strong>, after which they are permanently and automatically deleted. No backups are kept beyond this window.</p>
+          <div class="mini-grid">
+            <div class="mini-card"><div class="lbl">Retention period</div><div class="val">30 days maximum</div></div>
+            <div class="mini-card"><div class="lbl">After deletion</div><div class="val">Permanently removed</div></div>
+            <div class="mini-card"><div class="lbl">Backups retained?</div><div class="val">No</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4 -->
+      <div class="section">
+        <div class="section-hdr" onclick="toggle(this)">
+          <div class="section-icon icon-purple">
+            <svg viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="#7f77dd" stroke-width="1.3"/><path d="M8.5 5.5V8.5L10.5 10" stroke="#7f77dd" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </div>
+          <h3>4. Why data is collected</h3>
+          <svg class="chevron" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="section-body">
+          <p>The goal is to support public health monitoring at a population level — for example, tracking flu season trends or detecting early signs of disease outbreaks in a community. Aggregate data may also help facility managers optimize cleaning schedules and resource allocation.</p>
+          <p style="margin-top:8px;">Data is never used for individual profiling, law enforcement, or commercial advertising purposes.</p>
+        </div>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="section">
+        <div class="section-hdr" onclick="toggle(this)">
+          <div class="section-icon icon-red">
+            <svg viewBox="0 0 17 17" fill="none"><path d="M8.5 3L14 14H3L8.5 3Z" stroke="#c0392b" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.5 7V10" stroke="#c0392b" stroke-width="1.4" stroke-linecap="round"/><circle cx="8.5" cy="12" r="0.7" fill="#c0392b"/></svg>
+          </div>
+          <h3>5. Potential risks</h3>
+          <svg class="chevron" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="section-body">
+          <p>Even anonymized data carries some inherent risk. Biological signals such as pregnancy or substance markers are sensitive. While no individual data is stored or transmitted, you should be aware that:</p>
+          <ul class="risk-list">
+            <li>Aggregate trends could reveal population-level sensitive health patterns</li>
+            <li>Data is shared with third parties including government health agencies</li>
+            <li>Future re-analysis methods may not be fully predictable today</li>
+          </ul>
+          <p style="margin-top:10px;">If you are uncomfortable with any of these risks, use the opt-out button above or choose a non-sensor stall.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Non-sensor note -->
+    <div class="alt-note">
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="9" stroke="#2e7d52" stroke-width="1.4"/>
+        <path d="M7.5 11L10 13.5L14.5 8.5" stroke="#2e7d52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p><strong>Prefer zero data collection?</strong> Look for the green <em>Non-Sensor Stall</em> sign on stall doors in this facility. Those stalls have no sensors and collect no data whatsoever.</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Questions? Contact <a href="mailto:privacy@quantifiedtoilets.com">privacy@quantifiedtoilets.com</a> or speak with facility management.</p>
+      <p>v2.1 &bull; Updated April 2026</p>
+    </div>
+
+  </div>
+
+  <script>
+    let optedOut = false;
+
+    function toggleOpt() {
+      optedOut = !optedOut;
+      const btn = document.getElementById('optBtn');
+      const label = document.getElementById('optLabel');
+      const dot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+      const resetNote = document.getElementById('resetNote');
+
+      if (optedOut) {
+        btn.classList.add('opted');
+        label.textContent = 'Opted out — collection disabled';
+        dot.classList.add('off');
+        statusText.textContent = 'Data collection disabled for this session';
+        resetNote.textContent = 'Collection will resume automatically after your next flush.';
+      } else {
+        btn.classList.remove('opted');
+        label.textContent = 'Opt out now';
+        dot.classList.remove('off');
+        statusText.textContent = 'Data collection currently active in this stall';
+        resetNote.textContent = 'Collection resets automatically after each flush.';
+      }
+    }
+
+    function toggle(hdr) {
+      hdr.classList.toggle('open');
+      const body = hdr.nextElementSibling;
+      body.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>
